@@ -1,0 +1,41 @@
+name: ikon_allah_passport_studio
+description: "IKon Allah Passport Studio - Professional Passport Photo Editing and Printing."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  image_picker: ^1.2.4
+  cupertino_icons: ^1.0.8
+  material_ui: ^1.11.1
+  http: ^1.6.0
+  http_parser: ^4.1.2
+  google_mlkit_selfie_segmentation: ^1.0.3
+  image: ^4.13.1
+  pdf: ^3.13.1
+  printing: ^5.15.1
+  mediapipe_vision: ^0.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/logo.png
+    - assets/images/welcome_shop.png
+    - assets/mediapipe/
+
+hooks:
+  user_defines:
+    mediapipe_vision:
+      models: [image_segmenter]
