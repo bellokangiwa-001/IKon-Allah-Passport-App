@@ -77,36 +77,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
 
     final pdf = pw.Document();
-    final pdfRed = PdfColor.fromInt(0xFF9E1725);
-    final pdfGold = PdfColor.fromInt(0xFFD4AF37);
 
     pdf.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,
-        margin: const pw.EdgeInsets.fromLTRB(8 * PdfPageFormat.mm, 9 * PdfPageFormat.mm,
-            8 * PdfPageFormat.mm, 9 * PdfPageFormat.mm),
+        // Keep the passport photos close to the top and edges to save paper.
+        // A small 2 mm margin helps reduce clipping on ordinary printers.
+        margin: const pw.EdgeInsets.all(2 * PdfPageFormat.mm),
         maxPages: 20,
-        header: (context) => pw.Container(
-          padding: const pw.EdgeInsets.only(bottom: 3 * PdfPageFormat.mm),
-          decoration: pw.BoxDecoration(
-            border: pw.Border(bottom: pw.BorderSide(color: pdfGold, width: 1.2)),
-          ),
-          child: pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Text('IKON ALLAH PASSPORT STUDIO',
-                  style: pw.TextStyle(color: pdfRed, fontSize: 10, fontWeight: pw.FontWeight.bold)),
-              pw.Text('A4 PASSPORT SHEET',
-                  style: pw.TextStyle(color: PdfColors.grey700, fontSize: 8)),
-            ],
-          ),
-        ),
-        footer: (context) => pw.Container(
-          alignment: pw.Alignment.center,
-          padding: const pw.EdgeInsets.only(top: 3 * PdfPageFormat.mm),
-          child: pw.Text('IKON ALLAH COMMUNICATION • KANGIWA',
-              style: const pw.TextStyle(color: PdfColors.grey600, fontSize: 7)),
-        ),
         build: (context) {
           final content = <pw.Widget>[];
           for (int customerIndex = 0; customerIndex < customers.length; customerIndex++) {
@@ -114,14 +92,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (customer.photo == null) continue;
 
             final image = pw.MemoryImage(customer.photo!);
-            content.add(
-              pw.Padding(
-                padding: const pw.EdgeInsets.only(top: 3 * PdfPageFormat.mm, bottom: 2 * PdfPageFormat.mm),
-                child: pw.Text('CUSTOMER ${customerIndex + 1}',
-                    style: pw.TextStyle(color: pdfRed, fontSize: 8, fontWeight: pw.FontWeight.bold)),
-              ),
-            );
 
+            // No customer headings: only passport photographs are printed.
             for (int start = 0; start < customer.copies; start += 4) {
               final countInRow = (customer.copies - start).clamp(0, 4);
               final rowChildren = <pw.Widget>[];
@@ -140,7 +112,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               }
               content.add(
                 pw.Padding(
-                  padding: const pw.EdgeInsets.only(bottom: 2 * PdfPageFormat.mm),
+                  padding: const pw.EdgeInsets.only(bottom: 1 * PdfPageFormat.mm),
                   child: pw.Row(
                     mainAxisAlignment: pw.MainAxisAlignment.center,
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
