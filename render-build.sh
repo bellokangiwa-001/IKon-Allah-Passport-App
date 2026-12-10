@@ -1,24 +1,46 @@
 
 #!/usr/bin/env bash
+
 set -e
 
+FLUTTER_DIR="$HOME/flutter"
+
 echo "=================================="
-echo " INSTALLING FLUTTER SDK"
+echo " CHECKING FLUTTER SDK"
 echo "=================================="
 
-git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$HOME/flutter"
+if [ -x "$FLUTTER_DIR/bin/flutter" ]; then
+    echo "Flutter SDK already exists."
+else
+    echo "Installing Flutter SDK..."
 
-export PATH="$HOME/flutter/bin:$PATH"
+    rm -rf "$FLUTTER_DIR"
 
-echo "Checking Flutter installation..."
+    git clone --depth 1 -b stable \
+      https://github.com/flutter/flutter.git \
+      "$FLUTTER_DIR"
+fi
+
+export PATH="$FLUTTER_DIR/bin:$PATH"
+
+echo "=================================="
+echo " FLUTTER VERSION"
+echo "=================================="
+
 flutter --version
 
-echo "Getting Flutter dependencies..."
+echo "=================================="
+echo " GETTING DEPENDENCIES"
+echo "=================================="
+
 flutter pub get
 
-echo "Building IKon Allah Passport Studio..."
+echo "=================================="
+echo " BUILDING FLUTTER WEB"
+echo "=================================="
+
 flutter build web --release
 
 echo "=================================="
-echo " FLUTTER WEB BUILD SUCCESSFUL"
+echo " BUILD COMPLETED SUCCESSFULLY"
 echo "=================================="
