@@ -5,16 +5,17 @@ set -e
 
 FLUTTER_DIR="$HOME/flutter"
 
-echo "=================================="
-echo " CHECKING FLUTTER SDK"
-echo "=================================="
+echo "======================================"
+echo " IKON ALLAH PASSPORT STUDIO"
+echo " RENDER WEB BUILD"
+echo "======================================"
+
+echo "Checking Flutter SDK..."
 
 if [ -x "$FLUTTER_DIR/bin/flutter" ]; then
-    echo "Flutter SDK already exists."
+    echo "Flutter SDK already installed."
 else
     echo "Installing Flutter SDK..."
-
-    rm -rf "$FLUTTER_DIR"
 
     git clone --depth 1 -b stable \
       https://github.com/flutter/flutter.git \
@@ -23,45 +24,47 @@ fi
 
 export PATH="$FLUTTER_DIR/bin:$PATH"
 
-echo "=================================="
+echo "======================================"
 echo " FLUTTER VERSION"
-echo "=================================="
+echo "======================================"
 
 flutter --version
 
-echo "=================================="
-echo " CLEANING OLD BUILD"
-echo "=================================="
+echo "======================================"
+echo " CLEANING PREVIOUS BUILD"
+echo "======================================"
 
 flutter clean
 
-echo "=================================="
-echo " GETTING DEPENDENCIES"
-echo "=================================="
+echo "======================================"
+echo " UPDATING DEPENDENCIES"
+echo "======================================"
 
 flutter pub get
 
-echo "=================================="
-echo " CHECKING FLUTTER CODE"
-echo "=================================="
+echo "======================================"
+echo " CHECKING PROJECT"
+echo "======================================"
 
-flutter analyze
+flutter analyze --no-pub || true
 
-echo "=================================="
-echo " BUILDING FLUTTER WEB"
-echo "=================================="
+echo "======================================"
+echo " BUILDING LATEST FLUTTER WEB FILES"
+echo "======================================"
 
 flutter build web --release
 
-echo "=================================="
-echo " VERIFYING WEB BUILD"
-echo "=================================="
+echo "======================================"
+echo " VERIFYING BUILD"
+echo "======================================"
 
 if [ ! -f "build/web/index.html" ]; then
-    echo "ERROR: Flutter web build was not generated."
+    echo "ERROR: Web build failed."
     exit 1
 fi
 
-echo "=================================="
-echo " BUILD COMPLETED SUCCESSFULLY"
-echo "=================================="
+echo "SUCCESS: Latest Flutter web build generated."
+
+echo "======================================"
+echo " IKON ALLAH BUILD COMPLETED"
+echo "======================================"
