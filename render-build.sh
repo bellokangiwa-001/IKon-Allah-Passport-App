@@ -30,16 +30,37 @@ echo "=================================="
 flutter --version
 
 echo "=================================="
+echo " CLEANING OLD BUILD"
+echo "=================================="
+
+flutter clean
+
+echo "=================================="
 echo " GETTING DEPENDENCIES"
 echo "=================================="
 
 flutter pub get
 
 echo "=================================="
+echo " CHECKING FLUTTER CODE"
+echo "=================================="
+
+flutter analyze
+
+echo "=================================="
 echo " BUILDING FLUTTER WEB"
 echo "=================================="
 
 flutter build web --release
+
+echo "=================================="
+echo " VERIFYING WEB BUILD"
+echo "=================================="
+
+if [ ! -f "build/web/index.html" ]; then
+    echo "ERROR: Flutter web build was not generated."
+    exit 1
+fi
 
 echo "=================================="
 echo " BUILD COMPLETED SUCCESSFULLY"
