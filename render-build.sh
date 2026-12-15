@@ -7,10 +7,10 @@ FLUTTER_DIR="$HOME/flutter"
 
 echo "======================================"
 echo " IKON ALLAH PASSPORT STUDIO"
-echo " RENDER WEB BUILD"
+echo " RENDER WEB DEPLOYMENT"
 echo "======================================"
 
-echo "Checking Flutter SDK..."
+echo "CHECKING FLUTTER SDK..."
 
 if [ -x "$FLUTTER_DIR/bin/flutter" ]; then
     echo "Flutter SDK already installed."
@@ -31,40 +31,49 @@ echo "======================================"
 flutter --version
 
 echo "======================================"
-echo " CLEANING PREVIOUS BUILD"
+echo " CLEANING OLD BUILD FILES"
 echo "======================================"
 
 flutter clean
 
 echo "======================================"
-echo " UPDATING DEPENDENCIES"
+echo " UPDATING PACKAGES"
 echo "======================================"
 
 flutter pub get
 
 echo "======================================"
-echo " CHECKING PROJECT"
+echo " CHECKING PROJECT FILES"
 echo "======================================"
 
 flutter analyze --no-pub || true
 
 echo "======================================"
-echo " BUILDING LATEST FLUTTER WEB FILES"
+echo " BUILDING LATEST FLUTTER WEB APP"
 echo "======================================"
 
 flutter build web --release
 
 echo "======================================"
-echo " VERIFYING BUILD"
+echo " VERIFYING WEB OUTPUT"
 echo "======================================"
 
 if [ ! -f "build/web/index.html" ]; then
-    echo "ERROR: Web build failed."
+    echo "ERROR: Flutter web build failed."
     exit 1
 fi
 
-echo "SUCCESS: Latest Flutter web build generated."
+if [ ! -d "build/web/assets" ]; then
+    echo "ERROR: Web assets directory is missing."
+    exit 1
+fi
 
 echo "======================================"
-echo " IKON ALLAH BUILD COMPLETED"
+echo " DEPLOYMENT BUILD SUCCESSFUL"
+echo "======================================"
+
+echo "Output directory: build/web"
+
+echo "======================================"
+echo " IKON ALLAH PASSPORT STUDIO READY"
 echo "======================================"
